@@ -5,7 +5,7 @@ library(tidyverse)
 library(stargazer)
 
 # 1. Load cleaned dataset
-df <- read_csv("data/processed/nigeria_sme_clean.csv")
+df <- read_csv("data/derived/nigeria_sme_clean.csv")
 
 # 2. Summary statistics table
 summary_vars <- df %>%
@@ -16,14 +16,14 @@ stargazer(summary_vars,
           type = "html",
           title = "Descriptive Statistics of Sampled Nigerian SMEs",
           digits = 2,
-          out = "outputs/tables/descriptive_stats.html")
+          out = "output/tables/descriptive_stats.html")
 
 # 3. Frequency table for Collateral
 col_freq <- df %>%
   count(col) %>%
   mutate(percentage = round(n / sum(n) * 100, 1))
 
-write_csv(col_freq, "outputs/tables/collateral_frequency.csv")
+write_csv(col_freq, "output/tables/collateral_frequency.csv")
 
 # 4. Visualization: SME Performance by Access to Finance
 p1 <- ggplot(df, aes(x = factor(af), y = smep, fill = factor(af))) +
@@ -36,5 +36,5 @@ p1 <- ggplot(df, aes(x = factor(af), y = smep, fill = factor(af))) +
   ) +
   theme_minimal()
 
-ggsave("outputs/figures/smep_by_access.png", plot = p1, width = 7, height = 5, dpi = 300)
-print("Step 02 Complete: Descriptive tables and figures exported to outputs/")
+ggsave("output/figures/smep_by_access.png", plot = p1, width = 7, height = 5, dpi = 300)
+print("Step 02 Complete: Descriptive tables and figures exported to output/")

@@ -5,7 +5,7 @@ library(tidyverse)
 library(corrplot)
 
 # 1. Load cleaned dataset
-df <- read_csv("data/processed/nigeria_sme_clean.csv")
+df <- read_csv("data/derived/nigeria_sme_clean.csv")
 
 # 2. Select numeric variables
 num_vars <- df %>%
@@ -14,10 +14,10 @@ num_vars <- df %>%
 # 3. Compute Pearson correlation matrix
 cor_matrix <- cor(num_vars, use = "complete.obs")
 print(round(cor_matrix, 3))
-write.csv(round(cor_matrix, 3), "outputs/tables/correlation_matrix.csv")
+write.csv(round(cor_matrix, 3), "output/tables/correlation_matrix.csv")
 
 # 4. Save correlation heatmap
-png("outputs/figures/correlation_plot.png", width = 800, height = 800, res = 120)
+png("output/figures/correlation_plot.png", width = 800, height = 800, res = 120)
 corrplot(cor_matrix,
          method = "color",
          type = "upper",

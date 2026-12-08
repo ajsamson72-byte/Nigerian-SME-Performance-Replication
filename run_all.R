@@ -2,11 +2,11 @@
 # Master replication script: executes the complete 5-step pipeline sequentially
 
 scripts <- c(
-  "scripts/01_import_clean.R",
-  "scripts/02_descriptive_analysis.R",
-  "scripts/03_correlation.R",
-  "scripts/04_regression.R",
-  "scripts/05_extensions.R"
+  "code/01_import_clean.R",
+  "code/02_descriptive_analysis.R",
+  "code/03_correlation.R",
+  "code/04_regression.R",
+  "code/05_extensions.R"
 )
 
 for (s in scripts) {

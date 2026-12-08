@@ -26,5 +26,5 @@ processed_data <- clean_data %>%
   )
 
 # 5. Export cleaned dataset
-write_csv(processed_data, "data/processed/nigeria_sme_clean.csv")
-print("Step 01 Complete: Cleaned data saved to data/processed/nigeria_sme_clean.csv")
+write_csv(processed_data, "data/derived/nigeria_sme_clean.csv")
+print("Step 01 Complete: Cleaned data saved to data/derived/nigeria_sme_clean.csv")

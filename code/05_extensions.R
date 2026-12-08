@@ -7,7 +7,7 @@ library(sandwich)
 library(stargazer)
 
 # 1. Load cleaned dataset
-df <- read_csv("data/processed/nigeria_sme_clean.csv", show_col_types = FALSE) %>%
+df <- read_csv("data/derived/nigeria_sme_clean.csv", show_col_types = FALSE) %>%
   mutate(
     col = as.factor(col),
     fl_group = ifelse(fl >= median(fl, na.rm = TRUE), "High Financial Literacy", "Low Financial Literacy"),
@@ -43,7 +43,7 @@ stargazer(
   title = "Extension Results: Moderation, Non-Linearity, and Age Heterogeneity (Robust SE)",
   column.labels = c("Baseline", "Interactions", "Quadratic Age", "Young SMEs", "Mature SMEs"),
   dep.var.labels = "SME Performance (SMEP)",
-  out = "outputs/tables/extension_results.html"
+  out = "output/tables/extension_results.html"
 )
 
 # 4. Export Interaction Visualization (Interest Rate x Financial Literacy)
@@ -60,6 +60,6 @@ p_interact <- ggplot(df, aes(x = ir, y = smep, color = fl_group)) +
   theme_minimal(base_size = 12) +
   theme(legend.position = "bottom")
 
-ggsave("outputs/figures/interaction_ir_fl.png", plot = p_interact, width = 8, height = 5.5, dpi = 300)
+ggsave("output/figures/interaction_ir_fl.png", plot = p_interact, width = 8, height = 5.5, dpi = 300)
 
 print("Step 05 Complete: Extension models and interaction plot exported.")
